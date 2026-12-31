@@ -4,7 +4,20 @@ A modern desktop prayer time application designed with a clean black & white int
 
 ---
 
+## [Download Waqt for Windows](https://github.com/shirroow/Waqt/releases/latest/download/Waqt-Windows.zip)
+
+Extract the entire ZIP and open **Waqt.exe**. Select your city or enter coordinates and a time zone. The default location is Makkah. Close the window to keep reminders in the tray. Right-click the tray icon to quit or stop the Adhan.
+
 ## ✨ Features
+
+- Live next-prayer countdown, Hijri calendar, Qibla bearing and night timings
+- Recorded Adhan with optional custom WAV and Windows reminders
+- Ten prayer services with automatic fallback, recovery and offline calculations
+- Optional startup launch and GitHub release updates
+
+Online timetable checks send the selected coordinates to the providers used. Times follow the Muslim World League method and standard Asr. Check local mosque guidance for differences. Automatic updates check this repository at launch and every six hours. After a verified download, quit from the tray and reopen Waqt to switch versions.
+
+[Credits and service details](Credits.txt) · [Build instructions](source/build.txt)
 
 - 📍 **Change Location**
   - Instantly update prayer times based on your selected location.
@@ -25,13 +38,13 @@ A modern desktop prayer time application designed with a clean black & white int
 
 ## 📸 Preview
 
-> *Screenshots will be added soon.*
+![Waqt Midnight Edition](Waqt.png)
 
 ---
 
 ## 🌐 API Credits
 
-Prayer times are powered by the amazing **Aladhan API**.
+Waqt checks **Aladhan** first and retries it when a backup is in use.
 
 **API:** https://aladhan.com/prayer-times-api
 
@@ -59,3 +72,4 @@ It helps others discover the project and motivates future updates.
 ---
 
 Made with ❤️ for the Muslim community.
+
