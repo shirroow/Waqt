@@ -1,4 +1,4 @@
-Waqt for Windows • 2.1.1
+Waqt for Windows • 2.2.0
 
 Quit older versions from the system tray, run Waqt-Setup.exe and open Waqt from Start. Use the pin icon to choose a city. 
 Select a result or enter coordinates and select the matching time zone. The clock follows the chosen location. Preferences are saved in %APPDATA%\Waqt.json.
@@ -46,3 +46,5 @@ Recitation by Mishary Alafasy, Hafs, via https://mp3quran.net/
 Arabic Quran text from https://alquran.cloud/ (quran-uthmani), with credit to the Tanzil Project https://tanzil.net/ . Text is retained as supplied in quran.json.
 Amiri Quran by the Amiri Quran Project Authors, SIL OFL 1.1. See _internal/Amiri-LICENSE.txt.
 
+
+Qibla is optional. Enable Show Qibla bearing from true north in Settings. This is a calculated bearing, not a live device heading. Select Credits for the active timing source, calculation method and time zone.

@@ -1,7 +1,7 @@
 [Setup]
 AppId=Shirroow.Waqt
 AppName=Waqt
-AppVersion=2.1.1
+AppVersion=2.2.0
 AppPublisher=shirroow
 AppPublisherURL=https://github.com/shirroow/Waqt
 AppUpdatesURL=https://github.com/shirroow/Waqt/releases
@@ -14,7 +14,7 @@ OutputDir=..\outputs
 OutputBaseFilename=Waqt-Setup
 SetupIconFile=Waqt.ico
 UninstallDisplayIcon={app}\Waqt.exe
-VersionInfoVersion=2.1.1.0
+VersionInfoVersion=2.2.0.0
 WizardStyle=modern
 Compression=lzma2/fast
 SolidCompression=yes
@@ -47,4 +47,5 @@ begin
   if (CurUninstallStep=usUninstall) and RegQueryStringValue(HKCU,'Software\Microsoft\Windows\CurrentVersion\Run','Waqt',Command) and (Command=ExpandConstant('"{app}\Waqt.exe" --tray')) then
     RegDeleteValue(HKCU,'Software\Microsoft\Windows\CurrentVersion\Run','Waqt');
 end;
+
 

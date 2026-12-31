@@ -85,6 +85,7 @@ def label(text,*args):
 from providers import providers,extra,sites
 import updates,winsound
 options=prefs.with_name('WaqtSettings.json')
+display=prefs.with_name('WaqtDisplay.json')
 def button(s,fn):
     w=QPushButton(tr(s))
     w.clicked.connect(fn)
@@ -171,8 +172,15 @@ class Window(QWidget):
         side=QVBoxLayout();mid.addLayout(side,5);side.setSpacing(12)
         times,g=card();side.addWidget(times,5);g.addWidget(label('Night timings',20,'black'))
         self.midnight=label('',15);self.third=label('',15);self.qibla=label('',15)
-        for name,w in [('Islamic midnight',self.midnight),('Final third',self.third),('Qibla',self.qibla)]:
+        for name,w in [('Islamic midnight',self.midnight),('Final third',self.third)]:
             line=QHBoxLayout();line.addWidget(label(name,15,'#c4c6d5'));line.addStretch();line.addWidget(w);g.addLayout(line,1)
+        self.qiblaRow=QWidget();self.qiblaRow.setStyleSheet('background:transparent')
+        line=QHBoxLayout(self.qiblaRow);line.setContentsMargins(0,0,0,0)
+        line.addWidget(label('Qibla',15,'#c4c6d5'));line.addStretch();line.addWidget(self.qibla)
+        g.addWidget(self.qiblaRow,1)
+        try:enabled=json.loads(display.read_text()).get('qibla') is True
+        except (OSError,ValueError,AttributeError):enabled=False
+        self.qiblaRow.setVisible(enabled and '--test' not in sys.argv)
         verse,g=card();side.addWidget(verse,6);g.addWidget(label('Verse of the day',20,'black'))
         self.arabic=label('',21,'#fff1c9');self.arabic.setWordWrap(True);self.arabic.setAlignment(Qt.AlignAbsolute|Qt.AlignRight|Qt.AlignVCenter)
         self.arabic.setStyleSheet("font:23px 'Amiri Quran';color:#fff0cf;background:transparent")
@@ -180,9 +188,6 @@ class Window(QWidget):
         self.verse=label('',14);self.verse.setWordWrap(True);g.addWidget(self.verse)
         if lang.ar:self.verse.hide()
         self.ref=label('',13,'#606060');g.addWidget(self.ref)
-        foot=QHBoxLayout();box.addLayout(foot)
-        self.status=label('',12,'#555555');foot.addWidget(self.status);foot.addStretch()
-        self.period=label('',13);foot.addWidget(self.period)
         self.setWindowIcon(QIcon(str(root/'Waqt.ico')));self.tray=QSystemTrayIcon(self.windowIcon(),self)
         m=QMenu(self);m.addAction(tr('Show Waqt'),self.open);m.addAction(tr('Stop Adhan'),self.stop);m.addAction(tr('Quit'),QApplication.quit);self.tray.setContextMenu(m)
         self.tray.activated.connect(lambda r:self.open() if r==QSystemTrayIcon.Trigger else None);self.tray.show()
@@ -211,7 +216,7 @@ class Window(QWidget):
     def refresh(self):
         self.serial+=1
         token,loc,d=self.serial,self.loc,self.d
-        self.status.setText(tr('Checking online schedules…'))
+        self.scheduleInfo=tr('Checking online schedules…')
         def run():
             for src in range(1,len(providers)):
                 if self.serial!=token:return
@@ -225,15 +230,13 @@ class Window(QWidget):
         if ts is not None:self.times=ts
         self.retry.start(3600000 if src==1 else 300000)
         provider=['Offline estimate' if ts is not None else 'Offline · last available schedule' ][0] if src==0 else providers[src]
-        self.status.setText(tr(provider)+'   /   '+tr('Muslim World League')+'   /   '+self.loc[3])
+        self.scheduleInfo=tr(provider)+'   /   '+tr('Muslim World League')+'   /   '+self.loc[3]
         self.tick()
     def setPeriod(self,mode):
         if self.mode==mode:return
         self.mode=mode;self.sky.mode=mode;self.sky.update()
         bg,card,stroke,self.selected,accent=[('#08151e','#0f2330','#203b4c','#1a5266','#92e2ff'),('#1a1019','#281924','#463044','#71394b','#ffbf98'),('#090b16','#121525','#252a41','#343564','#beb9ff')][mode]
         self.setStyleSheet(f'Window{{background:{bg}}} #card{{background:{card};border:1px solid {stroke};border-radius:18px}}')
-        self.period.setStyleSheet('color:'+accent+';background:transparent')
-        self.period.setText(tr(['Morning & day','Evening','Night'][mode])+'   ·   '+tr('Local time'))
         self.prevActive=None
     def tick(self):
         now=datetime.now(self.zone)
@@ -339,6 +342,10 @@ class Window(QWidget):
     def settings(self):
         d,l=self.dialog('Settings');a=QCheckBox(tr('Adhan notifications'));a.setChecked(self.alert);l.addWidget(a)
         locale=QComboBox();locale.addItems(['English','العربية']);locale.setCurrentIndex(int(lang.ar))
+        qibla=QCheckBox('إظهار اتجاه القبلة من الشمال الحقيقي' if lang.ar else 'Show Qibla bearing from true north')
+        qibla.setChecked(not self.qiblaRow.isHidden())
+        qibla.setToolTip('يُحسب من الموقع المحدد، ولا يتتبع اتجاه الجهاز.' if lang.ar else 'Calculated from the selected location. Does not track which way the laptop faces.')
+        l.addWidget(qibla)
         fmt=QHBoxLayout();fmt.addWidget(label('Language after restart'));fmt.addWidget(locale);l.addLayout(fmt)
         sound=QCheckBox(tr('Play Adhan with prayer notifications'));sound.setChecked(self.sound);l.addWidget(sound)
         selected=label(Path(self.custom).name or tr('Included Adhan • Adam-synagda'));l.addWidget(selected)
@@ -375,6 +382,8 @@ class Window(QWidget):
         l.addWidget(button('Save',d.accept))
         if d.exec():
             lang.save(bool(locale.currentIndex()))
+            display.write_text(json.dumps({'qibla':qibla.isChecked()}))
+            self.qiblaRow.setVisible(qibla.isChecked())
             self.sound=sound.isChecked();self.auto=auto.isChecked()
             options.write_text(json.dumps([self.sound,self.custom,self.auto]))
             self.alert=a.isChecked();self.save()
@@ -395,6 +404,7 @@ class Window(QWidget):
         d.exec()
     def credits(self):
         d,l=self.dialog('Credits')
+        l.addWidget(label(self.scheduleInfo,13,'#bac0d9'))
         links=' • '.join('<a href="https://'+url+'">'+provider+'</a>' for provider,url in zip(providers[4:],sites[3:]))
         w=QLabel("""Prayer times by <a href="https://aladhan.com/prayer-times-api">Aladhan</a><br>
         Powered by <a href="https://islamcave.com">IslamCave</a> and <a href="https://sitp.app/en/docs">SITP</a> as backups<br>"""+links+"""<br><br>
@@ -427,7 +437,6 @@ if __name__=='__main__':
     window=Window()
     if '--test' in sys.argv:
         window.show();app.processEvents();assert window.times
-        window.status.setText(tr('Offline estimate')+'   /   '+tr('Muslim World League')+'   /   '+window.loc[3])
         window.layout().activate()
         window.grab().save('preview.png')
         window.listen();app.processEvents();window.reader.grab().save('reader.png')
