@@ -8,14 +8,22 @@ A modern desktop prayer time application designed with a changing sky and a dark
 
 Quit older versions from the tray, run **Waqt-Setup.exe**, and open Waqt from the Start menu. Users of the portable v1.1 release need to install v2 once. Select your city or enter coordinates and a time zone. The default location is Makkah. Close the window to keep reminders in the tray. Right-click the tray icon to quit or stop the Adhan.
 
+## القرآن الكريم · Quran
+
+اختر العربية عند التشغيل الأول. افتح أيقونة الكتاب لقراءة القرآن كاملًا دون اتصال أو الاستماع إلى تلاوة مشاري العفاسي عبر الإنترنت. يمكنك إيقاف الأذان مباشرة من التنبيه.
+
+Choose English or Arabic on first launch. Select the book icon to read all 114 surahs offline or stream Mishary Alafasy through [MP3Quran](https://mp3quran.net/). Search by number or name, select the starting surah and press Play. Continuous playback advances to the next surah. Closing the reader stops playback.
+
+[Arabic dashboard](Arabic.png) · [Quran player](Quran.png) · [Welcome](Welcome.png) · [Adhan notification](Notice.png)
+
 ## ✨ Features
 
 - Live next-prayer countdown, Hijri calendar, Qibla bearing and night timings
-- Recorded Adhan with optional custom WAV and Windows reminders
+- Recorded Adhan with optional custom WAV and a Stop Adhan button on the desktop alert
 - Ten prayer services with automatic fallback, recovery and offline calculations
 - Optional startup launch and GitHub release updates
 
-Online timetable checks send the selected coordinates to the providers used. Times follow the Muslim World League method and standard Asr. Check local mosque guidance for differences. Automatic updates check this repository at launch and every six hours. After a verified download, choose **Install update and exit** in Settings.
+Online timetable checks send the selected coordinates to the providers used. Times follow the Muslim World League method and standard Asr. Check local mosque guidance for differences. If enabled, automatic updates check this repository at launch and every six hours. After a verified download, choose **Install update and exit** in Settings.
 
 [Credits and service details](Credits.txt) · [Build instructions](source/build.txt)
 
@@ -74,5 +82,6 @@ It helps others discover the project and motivates future updates.
 ---
 
 Made with ❤️ for the Muslim community.
+
 
 

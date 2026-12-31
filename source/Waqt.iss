@@ -1,7 +1,7 @@
 [Setup]
 AppId=Shirroow.Waqt
 AppName=Waqt
-AppVersion=2.0.0
+AppVersion=2.1.0
 AppPublisher=shirroow
 AppPublisherURL=https://github.com/shirroow/Waqt
 AppUpdatesURL=https://github.com/shirroow/Waqt/releases
@@ -14,7 +14,7 @@ OutputDir=..\outputs
 OutputBaseFilename=Waqt-Setup
 SetupIconFile=Waqt.ico
 UninstallDisplayIcon={app}\Waqt.exe
-VersionInfoVersion=2.0.0.0
+VersionInfoVersion=2.1.0.0
 WizardStyle=modern
 Compression=lzma2/fast
 SolidCompression=yes

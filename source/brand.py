@@ -42,7 +42,9 @@ class Intro(QWidget):
         logo(p,-46+101*k,-46,92,False)
         p.setOpacity(p.opacity()*k);p.setPen(QColor('#fff9ee'));p.setFont(QFont('Georgia',47,QFont.Normal,True))
         p.setClipRect(QRectF(54-213*k,-70,213*k,140));p.drawText(QRectF(-154,-60,210,120),Qt.AlignCenter,'Waqt');p.end()
+from language import tr
 paths={
+'Quran':'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20M6 9L9 10M15 10L18 9',
 'Location':'M20 10C20 15 12 22 12 22S4 15 4 10A8 8 0 1 1 20 10ZM15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10',
 'Calendar':'M5 5H19Q21 5 21 7V19Q21 21 19 21H5Q3 21 3 19V7Q3 5 5 5ZM7 3V7M17 3V7M3 10H21M8 14H9M14 14H15M8 17H9',
 'Settings':'M3 6H8M12 6H21M3 12H14M18 12H21M3 18H6M10 18H21M12 6A2 2 0 1 1 8 6A2 2 0 1 1 12 6M18 12A2 2 0 1 1 14 12A2 2 0 1 1 18 12M10 18A2 2 0 1 1 6 18A2 2 0 1 1 10 18',
@@ -60,7 +62,7 @@ def icon(name,c):
     im=QPixmap(72,72);im.fill(Qt.transparent);p=QPainter(im);QSvgRenderer(svg.encode()).render(p);p.end();return QIcon(im)
 class Tool(QPushButton):
     def __init__(self,name,fn):
-        super().__init__();self.name=name;self.setAccessibleName(name);self.setToolTip(name);self.clicked.connect(fn)
+        super().__init__();self.name=name;self.setAccessibleName(tr(name));self.setToolTip(tr(name));self.clicked.connect(fn)
         self.setCursor(Qt.PointingHandCursor);self.setFixedSize(47,36);self.setFlat(True)
         self.anim=QVariantAnimation(self);self.anim.setDuration(165);self.anim.setStartValue(0.);self.anim.setEndValue(1.);self.anim.valueChanged.connect(lambda _:self.update())
         self.setIcon(icon(name,'#edf0ff'))

@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import collect_data_files
 
-datas = [('Waqt.ico','.'),('adhan.wav','.'),('cities.json', '.')]
+datas = [('AmiriQuran.ttf','.'),('Amiri-LICENSE.txt','.'),('quran.json','.'),('Waqt.ico','.'),('adhan.wav','.'),('cities.json', '.')]
 datas += collect_data_files('tzdata')
 
 

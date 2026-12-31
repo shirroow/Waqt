@@ -11,6 +11,13 @@ def theme(app):
     for k,v in dict(Window='#09090b',Base='#101012',AlternateBase='#17171a',WindowText='#eeeeef',Text='#eeeeef',Button='#19191d',ButtonText='#eeeeef',Highlight='#45454b',HighlightedText='#ffffff',Link='#dedee5',ToolTipBase='#17171a',ToolTipText='#ffffff').items():pal.setColor(getattr(QPalette,k),QColor(v))
     app.setPalette(pal)
     app.setStyleSheet("""QWidget{background:#09090b;color:#ededf1;font:14px 'Segoe UI';selection-background-color:#45454b}
+    QCheckBox{spacing:10px;padding:3px}
+    QCheckBox::indicator{width:16px;height:16px;background:#151827;border:1px solid #9096b0;border-radius:5px}
+    QCheckBox::indicator:checked{background:#8da6ff;border:3px solid #41579d}
+    QCheckBox::indicator:disabled{border-color:#3a4050;background:#202229}
+    QSlider::groove:horizontal{height:5px;background:#363950;border-radius:2px}
+    QSlider::handle:horizontal{width:14px;background:#d9ddff;border-radius:7px;margin:-5px 0}
+    QSlider::sub-page:horizontal{background:#8896ff}
     QLabel{background:transparent} QPushButton,QLineEdit,QComboBox,QDoubleSpinBox,QMenu,QListWidget{background:#151518;border:1px solid #303035;border-radius:9px;padding:8px 12px}
     QPushButton:hover,QMenu::item:selected,QListWidget::item:selected,QCalendarWidget QToolButton:hover{background:#34343a;color:white}
     QPushButton:focus,QLineEdit:focus,QComboBox:focus,QDoubleSpinBox:focus{border:1px solid #858590}
@@ -21,7 +28,7 @@ def theme(app):
 def label(s,size=14,color='#dddde2',weight=400):
     w=QLabel(s)
     title=color=='black' and size>=20
-    if title and size!=27:s='✧  '+s
+    if title and size!=27 and not any('\u0600'<=c<='\u06ff' for c in s):s='✧  '+s
     w.setText(s)
     c={'black':'#fafafa','#555555':'#b2b2bc','#606060':'#b2b2bc'}.get(color,color)
     serif=title or size in (39,17,16)
