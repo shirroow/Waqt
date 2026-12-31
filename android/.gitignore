@@ -1,0 +1,9 @@
+private/
+build/
+tools/*
+!tools/get.py
+assets/quran.json
+assets/cities.json
+assets/Amiri*
+assets/Readme.txt
+res/raw/

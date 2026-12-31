@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self';media-src https://cdn.mp3quran.net;object-src 'none';frame-src 'none';base-uri 'none';style-src 'self' 'unsafe-inline'"><link rel="stylesheet" href="waqt.css"><title>Waqt</title></head><body>
+<header><img src="mark.png" width="38" height="38"><strong>Waqt</strong><button id="city"><svg viewBox="0 0 24 24"><path d="M20 10C20 15 12 22 12 22S4 15 4 10A8 8 0 1 1 20 10ZM15 10A3 3 0 1 1 9 10A3 3 0 1 1 15 10"/></svg><span id="place"></span></button></header>
+<main id="home">
+<div class="sky">
+<svg class="art" viewBox="0 0 390 205" preserveAspectRatio="xMaxYMax slice">
+<defs><radialGradient id="halo"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><path id="tower" d="M-4 0V-100L0 -119L4 -100V0M-7 -77H7V-73H-7ZM-6 -91H6V-88H-6Z"/></defs>
+<g id="stars"></g><g class="orb"><circle cx="302" cy="68" r="62" fill="url(#halo)"/><path id="moon" fill="#fff9ed" d="M307 46A23 23 0 1 0 324 80A23 23 0 0 1 307 46"/><circle id="sun" cx="302" cy="68" r="23" fill="#fff2bf"/></g>
+<path fill="#231b44" opacity=".34" d="M0 205V172Q106 100 212 159T390 130V205"/><path fill="#231b44" opacity=".55" d="M0 205V155Q130 211 211 175T390 170V205"/>
+<g fill="#0d1024"><use href="#tower" x="258" y="218"/><use href="#tower" x="367" y="199"/><path d="M235 205V186Q235 167 272 165C262 133 301 130 312 104C323 130 362 133 352 165Q390 167 390 186V205Z"/><path d="M311 112V97H313V112Z"/></g>
+<path stroke="#f3ce95" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 10" d="M266 195H366"/></svg>
+<div id="day"></div><div id="lunar"></div><div class="coming"><span id="next"></span> <span id="at"></span></div><div id="until"></div>
+<div class="timer" dir="ltr"><div><b>00</b><small data-t="Hours|ساعة"></small></div>:<div><b>00</b><small data-t="Minutes|دقيقة"></small></div>:<div><b>00</b><small data-t="Seconds|ثانية"></small></div></div>
+</div>
+<section><h2><span data-t="Prayer times|مواقيت الصلاة"></span><time id="now" dir="ltr"></time></h2><div id="prayers"></div></section>
+<section><h2 data-t="Verse of the day|آية اليوم"></h2><p id="verse" dir="rtl"></p><p id="meaning"></p><small id="ref"></small></section>
+<section><h2 data-t="Night timings|أوقات الليل"></h2><div class="line"><span data-t="Islamic midnight|منتصف الليل الشرعي"></span><span id="midnight"></span></div><div class="line"><span data-t="Final third|الثلث الأخير"></span><span id="third"></span></div><div class="line" id="direction"><span data-t="Qibla from true north|القبلة من الشمال الحقيقي"></span><span id="angle"></span></div></section>
+</main>
+<main id="quran" hidden>
+<h1 data-t="The Holy Quran|القرآن الكريم"></h1>
+<section class="player"><small data-t="Mishary Alafasy · Online recitation|مشاري العفاسي · تلاوة عبر الإنترنت"></small>
+<input type="search" id="query" placeholder="Search · بحث"><select id="chapters"></select>
+<audio controls preload="none" id="audio"></audio>
+<div class="buttons"><button id="prev" data-t="Previous|السابق"></button><button id="play" data-t="Play|تشغيل"></button><button id="skip" data-t="Next|التالي"></button></div>
+<label><span data-t="Play continuously|تشغيل متواصل"></span><input type="checkbox" id="continuous" checked></label><small id="streamStatus"></small></section>
+<section><h2 id="title"></h2><div dir="rtl" id="scripture"></div></section></main>
+<main id="calendar" hidden><h1 data-t="Calendar|التقويم"></h1><section><input type="date" id="pick"><h2 id="hijri"></h2><div id="month"></div><button id="today" data-t="Today|اليوم"></button></section></main>
+<main id="settings" hidden>
+<h1 id="heading"></h1>
+<section><select id="language"><option value="en">English</option><option value="ar">العربية</option></select>
+<h2 data-t="Location|الموقع"></h2><input type="search" id="search" placeholder="Search city · ابحث عن مدينة"><div id="results"></div><p id="chosen"></p>
+<details><summary data-t="Coordinates and time zone|الإحداثيات والمنطقة الزمنية"></summary>
+<input type="number" step="any" id="lat" placeholder="Latitude"><input type="number" step="any" id="lon" placeholder="Longitude"><select id="zone"></select></details>
+</section>
+<section>
+<label><span data-t="Prayer notifications|تنبيهات الصلاة"></span><input type="checkbox" id="notify"></label>
+<label><span data-t="Play Adhan|تشغيل الأذان"></span><input type="checkbox" id="sound"></label>
+<label><span data-t="Show Qibla bearing|إظهار اتجاه القبلة"></span><input type="checkbox" id="qibla"></label>
+<label><span data-t="Refresh times online|تحديث المواقيت عبر الإنترنت"></span><input type="checkbox" id="online"></label>
+<small data-t="Online checks share your chosen coordinates with prayer providers. Offline estimates use the Muslim World League method.|تُرسَل الإحداثيات إلى خدمات المواقيت عند التحديث عبر الإنترنت. الحساب المحلي وفق رابطة العالم الإسلامي."></small></section>
+<button id="save" class="wide" data-t="Save and continue|حفظ ومتابعة"></button><p id="error"></p>
+<section><details><summary data-t="About Waqt 2|حول وقت ٢"></summary><p>Aladhan · IslamCave · SITP · PrayCalc · Niyyara · UmmahAPI · QuranGallery · GlianaLabs · Zikr e Quran · Azan Quran ET</p><p>Quran text · AlQuran Cloud / Tanzil.net<br>Recitation · MP3Quran.net<br>Amiri Quran · OFL 1.1<br>Adhan · Adam-synagda CC0<br>GeoNames.org · CC BY 4.0<br>HijriDate · Umm al-Qura</p><small>github.com/shirroow/Waqt</small></details></section></main>
+<div id="permission" hidden><span id="permissionText"></span><button id="manage" data-t="Allow|السماح"></button></div>
+<nav><button data-page="home"><svg viewBox="0 0 24 24"><path d="M2 11L12 3L22 11M5 9V21H10V15H14V21H19V9"/></svg><span data-t="Today|اليوم"></span></button><button data-page="quran"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg><span data-t="Quran|القرآن"></span></button><button data-page="calendar"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3V7M17 3V7M3 10H21M8 15H10M14 15H16"/></svg><span data-t="Calendar|التقويم"></span></button><button data-page="settings"><svg viewBox="0 0 24 24"><path d="M3 7H7M13 7H21M3 17H12M18 17H21"/><circle cx="10" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg><span data-t="Settings|الإعدادات"></span></button></nav>
+<div id="splash"><i>Waqt</i><img src="mark.png" width="68"></div>
+<script src="waqt.js"></script></body></html>
+

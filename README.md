@@ -1,14 +1,22 @@
 # Waqt 2 · وقت
 
-Prayer times, Adhan reminders and a bilingual Quran reader for Windows.
+Prayer times, Adhan reminders and a bilingual Quran reader for Windows and Android.
 
 **[Download Waqt Setup for Windows x64](https://github.com/shirroow/Waqt/releases/latest/download/Waqt-Setup.exe)** · [Release notes](https://github.com/shirroow/Waqt/releases/latest)
+
+**[Download the Android preview APK](https://github.com/shirroow/Waqt/releases/download/v2.2.0/Waqt-Android.apk)** · [Phone preview](Android-Phone.png) · [Quran reader](Android-Reader.png)
 
 ![Waqt showing the evening countdown](Waqt.png)
 
 [Morning](Morning.png) · [Night](Night.png) · [Arabic](Arabic.png) · [Calendar](Calendar.png) · [Settings](Settings.png)
 
-## Getting started
+## Android preview
+
+Use Android 8 or later with a current Android System WebView. Install the APK, choose English or العربية, select a city and tap **Save and continue**. Qibla is optional and hidden by default. Online timetable checks are optional. The Quran text is bundled for offline reading and audio requires internet.
+
+Allow notifications for reminders. On Android 12 and later, grant alarm access for timed Adhan sound. Android may delay silent reminders without alarm access. Android updates are manual. See [Android build and test notes](android/README.md).
+
+## Windows setup
 
 1. Quit any running copy from the system tray. Run **Waqt-Setup.exe** and open Waqt from Start.
 2. Choose English or العربية and select the alerts, Adhan sound and update checks you want.
@@ -22,7 +30,7 @@ The countdown shows the next prayer in hours, minutes and seconds. The sky chang
 
 **Qibla is hidden by default.** Open Settings, enable **Show Qibla bearing from true north**, and save. This number is the clockwise angle from true north at your chosen location. Waqt cannot tell which direction your laptop is facing.
 
-The information icon opens Credits, where you can check the active timetable source, calculation method and time zone.
+On Windows, the information icon opens Credits, where you can check the active timetable source, calculation method and time zone.
 
 ## القرآن الكريم · Quran
 
@@ -34,7 +42,7 @@ Open the [Quran reader](Quran.png) with the book icon. All 114 surahs are availa
 
 Waqt uses Muslim World League calculations and standard Asr. It checks [Aladhan](https://aladhan.com/prayer-times-api) first, then nine backup services if needed. Online checks send the selected coordinates to the services used. Offline estimates are available without an internet connection. Local mosque schedules and moon sightings may differ.
 
-With updates enabled, Waqt checks GitHub on launch and every six hours. After the installer download is verified, select **Install update and exit** in Settings.
+With updates enabled on Windows, Waqt checks GitHub on launch and every six hours. After the installer download is verified, select **Install update and exit** in Settings.
 
 [Credits and providers](Credits.txt) · [Build instructions](source/build.txt) · [Discord support](https://discord.gg/K3QEmywvnt)
 
