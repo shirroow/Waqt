@@ -1,0 +1,16 @@
+import sys,shutil,subprocess,os,zipfile
+from pathlib import Path
+r=Path('dist/Waqt').resolve()
+shutil.copy('Readme.txt',r)
+p=Path(sys.base_prefix)
+l=r/'licenses';l.mkdir(exist_ok=True)
+shutil.copy(p/'LICENSE.txt',l/'Python.txt')
+for f in (p/'Lib/site-packages').glob('pynput*.dist-info/licenses/COPYING.LGPL'):shutil.copy(f,l)
+for f in (p/'Lib/site-packages').glob('pyinstaller-*.dist-info/licenses/COPYING.txt'):shutil.copy(f,l/'PyInstaller.txt')
+for f in Path('lib').glob('*.dist-info/licenses'):shutil.copytree(f,l/f.parent.name,dirs_exist_ok=True)
+env=dict(os.environ,QT_QPA_PLATFORM='offscreen',QT_QPA_FONTDIR='C:/Windows/Fonts')
+env.pop('PYTHONPATH',None)
+Path('smoke').mkdir(exist_ok=True)
+subprocess.run([str(r/'Waqt.exe'),'--test'],env=env,cwd='smoke',check=True,timeout=25)
+assert Path('smoke/preview.png').exists()
+print('Executable passed',flush=True)

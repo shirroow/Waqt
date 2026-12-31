@@ -1,3 +1,9 @@
 Python 3.12 on Windows
 python -m pip install PySide6==6.11.1 hijridate==2.7.0 tzdata==2026.6 pyinstaller==6.21.0
 python -m PyInstaller Waqt.spec
+Run these commands in the source folder after building. Install Inno Setup 7 and make ISCC.exe available on PATH.
+python check.py
+python verify.py
+python pack2.py
+ISCC.exe Waqt.iss
+The resulting installer is in ../outputs. Waqt.ico is included. To regenerate the icon, install Pillow and run python brand.py before building.

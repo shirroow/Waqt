@@ -72,6 +72,7 @@ def schedule(loc,d,source):
 def bearing(a,b):
     p,q,l=map(math.radians,(a,21.42249,39.8262-b))
     return math.degrees(math.atan2(math.sin(l),math.cos(p)*math.tan(q)-math.sin(p)*math.cos(l)))%360
+from brand import Intro,Tool,toolbar,icon
 from night import theme,dark,label,Sky
 from providers import providers,extra,sites
 import updates,winsound
@@ -105,7 +106,7 @@ class Window(QWidget):
     def __init__(self):
         super().__init__()
         self.setWindowTitle('Waqt')
-        self.resize(906,746);dark(self)
+        self.resize(980,735);dark(self)
         try:self.sound,self.custom,self.auto=json.loads(options.read_text())
         except Exception:self.sound,self.custom,self.auto=True,'',True
         self.checked.connect(self.checkedDone);self.checking=False;self.updateStatus='Waiting for first check'
@@ -115,34 +116,45 @@ class Window(QWidget):
         try:self.loc,self.alert=json.loads(prefs.read_text())
         except Exception:self.loc,self.alert=['Makkah, Saudi Arabia',21.3891,39.8579,'Asia/Riyadh'],True
         self.serial=0;self.last=None
-        box=QVBoxLayout(self);box.setContentsMargins(30,20,30,18);box.setSpacing(14)
+        if '--test' in sys.argv:self.loc,self.alert=['Anuradhapura, Sri Lanka',8.3114,80.4037,'Asia/Colombo'],False
+        self.mode=-1;self.setAttribute(Qt.WA_StyledBackground,True)
+        box=QVBoxLayout(self);box.setContentsMargins(28,16,28,14);box.setSpacing(14)
         top=QHBoxLayout();box.addLayout(top)
-        top.addWidget(label('☾  Waqt',27,'black',650));top.addStretch()
-        self.city=button('',self.location);top.addWidget(self.city)
-        top.addWidget(button('Calendar',self.calendar));top.addWidget(button('Settings',self.settings));top.addWidget(button('Support',self.support))
-        sky=Sky();sky.setMinimumSize(690,200);box.addWidget(sky)
-        panel=QVBoxLayout(sky);panel.setContentsMargins(26,17,20,19)
-        self.date=label('',14,'#dddddd');self.next=label('',39,'white',600);self.left=label('',19,'#eeeeee')
+        mark=QLabel();mark.setPixmap(QIcon(str(root/'Waqt.ico')).pixmap(44,44));top.addWidget(mark)
+        top.addWidget(label('Waqt',27,'black'));top.addSpacing(14)
+        self.city=label('',15,'#bec5d9');top.addWidget(self.city);top.addStretch()
+        toolbar(top,[('Location',self.location),('Calendar',self.calendar),('Refresh',self.refresh)])
+        top.addSpacing(4);toolbar(top,[('Settings',self.settings),('Support',self.support),('Credits',self.credits)])
+        sky=self.sky=Sky();sky.setMinimumSize(760,210);box.addWidget(sky)
+        panel=QVBoxLayout(sky);panel.setContentsMargins(28,19,20,19)
+        self.date=label('',15,'#eef0ff');self.next=label('',39,'white',600);self.left=label('',19,'#eeeeee')
         for w in [self.date,self.next,self.left]:panel.addWidget(w)
-        mid=QHBoxLayout();box.addLayout(mid,1);mid.setSpacing(36)
-        grid=QGridLayout();mid.addLayout(grid,5)
-        grid.addWidget(label('Prayer times',21,'black',600),0,0)
-        self.now=label('',14,'#555555');grid.addWidget(self.now,0,1,Qt.AlignRight)
-        self.rows=[]
-        for i,n in enumerate(names,1):
+        mid=QHBoxLayout();box.addLayout(mid,1);mid.setSpacing(20)
+        def card():
+            frame=QFrame();frame.setObjectName('card');l=QVBoxLayout(frame);l.setContentsMargins(19,14,19,14);l.setSpacing(4)
+            return frame,l
+        prayers,grid=card();mid.addWidget(prayers,5)
+        head=QHBoxLayout();head.addWidget(label('Prayer times',21,'black'));head.addStretch()
+        self.now=label('',22,'#eeeefa',600);head.addWidget(self.now);grid.addLayout(head)
+        self.rows=[];self.bands=[]
+        for n in names:
+            row=QFrame();row.setObjectName('row');line=QHBoxLayout(row);line.setContentsMargins(12,4,12,4)
+            glyph=QLabel();glyph.setPixmap(icon(n,'#eeeef8').pixmap(22,22));line.addWidget(glyph);line.addSpacing(6)
             a,b=label(n,18),label('',18)
-            grid.addWidget(a,i,0);grid.addWidget(b,i,1,Qt.AlignRight);self.rows.append((a,b))
-        line=QFrame();line.setFrameShape(QFrame.VLine);line.setStyleSheet('color:#333338');mid.addWidget(line)
-        side=QVBoxLayout();mid.addLayout(side,5)
-        self.night=label('',15);self.night.setMinimumHeight(51);self.qibla=label('',15)
-        self.verse=label('',17);self.verse.setWordWrap(True);self.verse.setMinimumHeight(72);self.verse.setFont(QFont('Georgia'))
-        self.ref=label('',13,'#606060')
-        for w in [label('Night timings',20,'black',600),self.night,self.qibla,label('Verse of the day',20,'black',600),self.verse,self.ref]:side.addWidget(w)
+            line.addWidget(a);line.addStretch();line.addWidget(b);grid.addWidget(row,1)
+            self.rows.append((a,b));self.bands.append(row)
+        side=QVBoxLayout();mid.addLayout(side,5);side.setSpacing(12)
+        times,g=card();side.addWidget(times,5);g.addWidget(label('Night timings',20,'black'))
+        self.midnight=label('',15);self.third=label('',15);self.qibla=label('',15)
+        for name,w in [('Islamic midnight',self.midnight),('Final third',self.third),('Qibla',self.qibla)]:
+            line=QHBoxLayout();line.addWidget(label(name,15,'#c4c6d5'));line.addStretch();line.addWidget(w);g.addLayout(line,1)
+        verse,g=card();side.addWidget(verse,4);g.addWidget(label('Verse of the day',20,'black'))
+        self.verse=label('',17);self.verse.setWordWrap(True);self.verse.setMinimumHeight(62);g.addWidget(self.verse,1)
+        self.ref=label('',13,'#606060');g.addWidget(self.ref)
         foot=QHBoxLayout();box.addLayout(foot)
         self.status=label('',12,'#555555');foot.addWidget(self.status);foot.addStretch()
-        foot.addWidget(button('Refresh',self.refresh));foot.addWidget(button('Credits',self.credits))
-        pix=QPixmap(64,64);pix.fill(Qt.transparent);p=QPainter(pix);p.setRenderHint(QPainter.Antialiasing);p.setBrush(Qt.white);p.drawEllipse(2,2,60,60);p.setBrush(Qt.black);p.drawEllipse(17,6,40,40);p.end()
-        self.setWindowIcon(QIcon(pix));self.tray=QSystemTrayIcon(self.windowIcon(),self)
+        self.period=label('',13);foot.addWidget(self.period)
+        self.setWindowIcon(QIcon(str(root/'Waqt.ico')));self.tray=QSystemTrayIcon(self.windowIcon(),self)
         m=QMenu(self);m.addAction('Show Waqt',self.open);m.addAction('Stop Adhan',self.stop);m.addAction('Quit',QApplication.quit);self.tray.setContextMenu(m)
         self.tray.activated.connect(lambda r:self.open() if r==QSystemTrayIcon.Trigger else None);self.tray.show()
         self.received.connect(self.apply)
@@ -156,15 +168,16 @@ class Window(QWidget):
         else:QApplication.quit()
     def load(self):
         self.zone=ZoneInfo(self.loc[3]);self.d=datetime.now(self.zone).date()
-        self.city.setText(self.loc[0].split(',')[0][:24]+'   ⌄');self.city.setToolTip(str(self.loc))
-        self.qibla.setText('Qibla    %.1f° clockwise from true north'%bearing(*self.loc[1:3]))
+        self.city.setText(self.loc[0].split(',')[0][:24]);self.city.setToolTip(str(self.loc))
+        self.qibla.setText('%.1f° from true north'%bearing(*self.loc[1:3]))
         ref,s=verses[self.d.toordinal()%len(verses)];self.verse.setText('“'+s+'”');self.ref.setText('Quran '+ref+'   ·   English meaning')
         h=Gregorian.fromdate(self.d).to_hijri()
         self.date.setText(self.d.strftime('%A, %d %B %Y')+f'    /    {h.day} {h.month_name()} {h.year} AH')
         self.times=[]
         try:self.times=[schedule(self.loc,self.d+i*day,0) for i in (-1,0,1)]
         except Exception:pass
-        self.apply(self.serial,self.times,0);self.refresh()
+        self.apply(self.serial,self.times,0)
+        if '--test' not in sys.argv:self.refresh()
     def refresh(self):
         self.serial+=1
         token,loc,d=self.serial,self.loc,self.d
@@ -184,28 +197,45 @@ class Window(QWidget):
         provider=['Offline estimate' if ts is not None else 'Offline · last available schedule' ][0] if src==0 else providers[src]
         self.status.setText(provider+'   /   Muslim World League   /   '+self.loc[3])
         self.tick()
+    def setPeriod(self,mode):
+        if self.mode==mode:return
+        self.mode=mode;self.sky.mode=mode;self.sky.update()
+        bg,card,stroke,self.selected,accent=[('#08151e','#0f2330','#203b4c','#1a5266','#92e2ff'),('#1a1019','#281924','#463044','#71394b','#ffbf98'),('#090b16','#121525','#252a41','#343564','#beb9ff')][mode]
+        self.setStyleSheet(f'Window{{background:{bg}}} #card{{background:{card};border:1px solid {stroke};border-radius:18px}}')
+        self.period.setStyleSheet('color:'+accent+';background:transparent')
+        self.period.setText(['Morning & day','Evening','Night'][mode]+'   ·   Local time')
+        self.prevActive=None
     def tick(self):
         now=datetime.now(self.zone)
         if now.date()!=self.d:self.load();return
         self.now.setText(now.strftime('%H:%M:%S'))
+        if self.times:
+            t=self.times[1]
+            self.setPeriod(0 if t[0]<=now<t[2] else 1 if t[2]<=now<t[4] else 2)
+        else:self.setPeriod(0 if 6<=now.hour<16 else 1 if 16<=now.hour<20 else 2)
         if not self.times:
             self.next.setText('Times unavailable');self.left.setText('Check location or consult a local mosque.')
-            self.night.setText('—')
+            self.midnight.setText('—');self.third.setText('—')
             for i,(a,b) in enumerate(self.rows):a.setText(names[i]);b.setText('—')
             return
         prev,t,tom=self.times
         events=sorted((x.timestamp(),n,x) for group in self.times for n,x in zip(names,group))
         stamp,n,x=next(v for v in events if v[0]>now.timestamp())
         self.next.setText(n+'   '+clock(x))
-        self.left.setText('Next prayer in   '+str(timedelta(seconds=math.ceil(stamp-now.timestamp()))))
+        self.left.setText(('Tomorrow   ·   ' if x.date()>self.d else '')+'Next prayer in   '+str(timedelta(seconds=math.ceil(stamp-now.timestamp()))))
         self.tray.setToolTip(self.next.text()+' • '+self.left.text())
         for i,(a,b) in enumerate(self.rows):
             active=t[i]==x
+            if self.prevActive!=x:
+                fill=self.selected if active else 'transparent'
+                self.bands[i].setStyleSheet(f'#row{{background:{fill};border-radius:12px}}')
             a.setText(names[i]+('    ✦' if active else ''));b.setText(clock(t[i]))
-            for w in (a,b):w.setStyleSheet('font-size:18px;'+('font-weight:700;color:white' if active else 'color:#bdbdc6'))
+            if self.prevActive!=x:
+                for w in (a,b):w.setStyleSheet('font-size:18px;'+('font-weight:700;color:white' if active else 'color:#bdbdc6'))
+        self.prevActive=x
         start,end=(prev[3],t[0]) if now<t[0] else (t[3],tom[0])
         def night(f):return clock(datetime.fromtimestamp(start.timestamp()+(end.timestamp()-start.timestamp())*f,self.zone))
-        self.night.setText('Islamic midnight     '+night(.5)+'\nTahajjud · final third     '+night(2/3)+' – '+clock(end))
+        self.midnight.setText(night(.5));self.third.setText(night(2/3)+' – '+clock(end))
         for s,name,_ in events:
             if self.alert and 0<=now.timestamp()-s<60 and self.last!=s:
                 self.last=s
@@ -243,14 +273,16 @@ class Window(QWidget):
             self.loc=[old[0] if old[1:]==values else 'Custom location']+values;self.save();self.load()
     def calendar(self):
         d,l=self.dialog('Hijri calendar')
-        cal=QCalendarWidget();cal.setSelectedDate(QDate(self.d.year,self.d.month,self.d.day));cal.setMinimumDate(QDate(1925,1,1));cal.setMaximumDate(QDate(2077,1,1))
+        d.setMinimumWidth(540)
+        cal=QCalendarWidget();cal.setMinimumHeight(328);cal.setGridVisible(False)
+        cal.setStyleSheet('QCalendarWidget QAbstractItemView{font-size:18px} QCalendarWidget QToolButton{font-size:17px;padding:10px}');cal.setSelectedDate(QDate(self.d.year,self.d.month,self.d.day));cal.setMinimumDate(QDate(1925,1,1));cal.setMaximumDate(QDate(2077,1,1))
         weekend=QTextCharFormat();weekend.setForeground(QColor('#ceced6'))
         for weekday in (Qt.Saturday,Qt.Sunday):cal.setWeekdayTextFormat(weekday,weekend)
         cal.setVerticalHeaderFormat(QCalendarWidget.NoVerticalHeader)
         l.addWidget(cal);out=label('',18);l.addWidget(out)
         def update():
             h=Gregorian.fromdate(cal.selectedDate().toPython()).to_hijri()
-            out.setText(f'{h.day} {h.month_name()} {h.year} AH')
+            out.setText(cal.selectedDate().toString('ddd, d MMM yyyy')+f'   ·   {h.day} {h.month_name()} {h.year} AH')
         cal.selectionChanged.connect(update);update()
         def shift(step):
             h=Gregorian.fromdate(cal.selectedDate().toPython()).to_hijri()
@@ -260,6 +292,7 @@ class Window(QWidget):
                 cal.setSelectedDate(QDate(g.year,g.month,g.day))
             except (ValueError,OverflowError):pass
         row=QHBoxLayout();l.addLayout(row)
+        row.addWidget(button('Today',lambda:cal.setSelectedDate(QDate(self.d.year,self.d.month,self.d.day))))
         row.addWidget(button('Previous Hijri month',lambda:shift(-1)))
         row.addWidget(button('Next Hijri month',lambda:shift(1)))
         l.addWidget(label('Umm al-Qura dates may differ from local sightings.'));d.exec()
@@ -281,6 +314,15 @@ class Window(QWidget):
         def check():
             status.setText('Checking GitHub Releases…');self.checkUpdates()
         l.addWidget(button('Check for updates   •   v'+updates.version,check))
+        install=button('Install update and exit',lambda:None)
+        install.setVisible(bool(updates.pending));l.addWidget(install)
+        d.finished.connect(lambda _:self.checked.disconnect(status.setText))
+        def runSetup():
+            if updates.install():d.reject();QApplication.quit()
+            else:status.setText('Check for updates again to verify Setup.')
+        install.clicked.connect(runSetup)
+        def ready(msg):install.setVisible(bool(updates.pending))
+        self.checked.connect(ready);d.finished.connect(lambda _:self.checked.disconnect(ready))
         b=QCheckBox('Start in the tray when I sign in to Windows');l.addWidget(b)
         key=r'Software\Microsoft\Windows\CurrentVersion\Run'
         try:
@@ -322,7 +364,17 @@ class Window(QWidget):
         Night fractions use Maghrib to the following Fajr.<br>
         Check local mosque times for regional differences.""");w.setWordWrap(True);w.setFixedWidth(510);w.setOpenExternalLinks(True);l.addWidget(w);d.exec()
 if __name__=='__main__':
-    updates.redirect()
+    import ctypes
+    ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID('Shirroow.Waqt')
+
+    if '--test' not in sys.argv:
+        mutex=ctypes.windll.kernel32.CreateMutexW(None,False,'Local\\ShirroowWaqt2')
+        if ctypes.windll.kernel32.GetLastError()==183:
+            handle=ctypes.windll.user32.FindWindowW(None,'Waqt')
+            if handle:
+                ctypes.windll.user32.ShowWindow(handle,9)
+                ctypes.windll.user32.SetForegroundWindow(handle)
+            sys.exit()
     app=QApplication(sys.argv);app.setStyle('Fusion');app.setQuitOnLastWindowClosed(False)
     theme(app)
     window=Window()
@@ -331,10 +383,18 @@ if __name__=='__main__':
         window.status.setText('Offline estimate   /   Muslim World League   /   '+window.loc[3])
         window.layout().activate()
         window.grab().save('preview.png')
+        intro=Intro(window);intro.anim.pause();intro.frame(.68);window.grab().save('opening.png');intro.hide()
+        for i in range(3):
+            window.setPeriod(i);window.tick()
+            window.setPeriod(i)
+            for j,row in enumerate(window.bands):
+                if window.rows[j][0].text()!=names[j]:row.setStyleSheet('#row{background:'+window.selected+';border-radius:12px}')
+            window.grab().save(['morning.png','evening.png','night.png'][i])
         for fn in (window.calendar,window.settings,window.support,window.credits,window.location):
             QTimer.singleShot(180,lambda:(app.activeModalWidget().grab().save(fn.__name__+'.png'),app.activeModalWidget().reject()))
             fn()
         sys.exit(0)
-    if '--tray' not in sys.argv or not QSystemTrayIcon.isSystemTrayAvailable():window.show()
+    if '--tray' not in sys.argv or not QSystemTrayIcon.isSystemTrayAvailable():
+        window.show();window.intro=Intro(window)
     app.exec()
 

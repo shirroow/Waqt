@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import collect_data_files
 
-datas = [('adhan.wav','.'),('cities.json', '.')]
+datas = [('Waqt.ico','.'),('adhan.wav','.'),('cities.json', '.')]
 datas += collect_data_files('tzdata')
 
 
@@ -30,6 +30,7 @@ exe = EXE(
     bootloader_ignore_signals=False,
     strip=False,
     upx=True,
+    icon='Waqt.ico',
     console=False,
     disable_windowed_traceback=False,
     argv_emulation=False,

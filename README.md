@@ -1,12 +1,12 @@
 # 🕌 Waqt
 
-A modern desktop prayer time application designed with a clean black & white interface, providing accurate prayer times and useful Islamic features.
+A modern desktop prayer time application designed with a changing sky and a dark interface, providing accurate prayer times and useful Islamic features.
 
 ---
 
-## [Download Waqt for Windows](https://github.com/shirroow/Waqt/releases/latest/download/Waqt-Windows.zip)
+## [Download Waqt for Windows](https://github.com/shirroow/Waqt/releases/latest/download/Waqt-Setup.exe)
 
-Extract the entire ZIP and open **Waqt.exe**. Select your city or enter coordinates and a time zone. The default location is Makkah. Close the window to keep reminders in the tray. Right-click the tray icon to quit or stop the Adhan.
+Quit older versions from the tray, run **Waqt-Setup.exe**, and open Waqt from the Start menu. Users of the portable v1.1 release need to install v2 once. Select your city or enter coordinates and a time zone. The default location is Makkah. Close the window to keep reminders in the tray. Right-click the tray icon to quit or stop the Adhan.
 
 ## ✨ Features
 
@@ -15,7 +15,7 @@ Extract the entire ZIP and open **Waqt.exe**. Select your city or enter coordina
 - Ten prayer services with automatic fallback, recovery and offline calculations
 - Optional startup launch and GitHub release updates
 
-Online timetable checks send the selected coordinates to the providers used. Times follow the Muslim World League method and standard Asr. Check local mosque guidance for differences. Automatic updates check this repository at launch and every six hours. After a verified download, quit from the tray and reopen Waqt to switch versions.
+Online timetable checks send the selected coordinates to the providers used. Times follow the Muslim World League method and standard Asr. Check local mosque guidance for differences. Automatic updates check this repository at launch and every six hours. After a verified download, choose **Install update and exit** in Settings.
 
 [Credits and service details](Credits.txt) · [Build instructions](source/build.txt)
 
@@ -31,14 +31,16 @@ Online timetable checks send the selected coordinates to the providers used. Tim
 - 🔄 **Auto Refresh**
   - Automatically refreshes prayer times to keep everything up to date.
 
-- 🎨 **Modern Black & White UI**
-  - Minimal, elegant, and distraction-free desktop interface.
+- 🎨 **Animated sky**
+  - The theme changes at local Fajr, Asr and Isha. Click to skip the opening animation.
 
 ---
 
 ## 📸 Preview
 
-![Waqt Midnight Edition](Waqt.png)
+![Waqt evening](Waqt.png)
+
+[Morning](Morning.png) · [Night](Night.png) · [Opening](Opening.png) · [Calendar](Calendar.png)
 
 ---
 
@@ -72,4 +74,5 @@ It helps others discover the project and motivates future updates.
 ---
 
 Made with ❤️ for the Muslim community.
+
 
