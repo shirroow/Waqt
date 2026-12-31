@@ -1,7 +1,7 @@
 import os,sys,subprocess,json,re,tempfile,hashlib,zipfile,shutil
 from pathlib import Path
 from urllib.request import urlopen,Request
-version='2.1.0'
+version='2.1.1'
 base='https://api.github.com/repos/shirroow/Waqt'
 store=Path(os.environ['LOCALAPPDATA'])/'Waqt'/'downloads'
 def number(v):

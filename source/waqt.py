@@ -76,6 +76,7 @@ from brand import Intro,Tool,toolbar,icon
 from night import theme,dark,label as rawlabel,Sky
 import language as lang
 from language import tr
+from countdown import Countdown
 from reader import Reader,Notice,verse as arabic_verse
 def label(text,*args):
     w=rawlabel(tr(text),*args)
@@ -145,16 +146,21 @@ class Window(QWidget):
         toolbar(top,[('Location',self.location),('Quran',self.listen),('Calendar',self.calendar),('Refresh',self.refresh)])
         top.addSpacing(4);toolbar(top,[('Settings',self.settings),('Support',self.support),('Credits',self.credits)])
         sky=self.sky=Sky();sky.setMinimumSize(760,210);box.addWidget(sky)
-        panel=QVBoxLayout(sky);panel.setContentsMargins(28,19,465 if lang.ar else 20,19)
-        self.date=label('',15,'#eef0ff');self.next=label('',39,'white',600);self.left=label('',19,'#eeeeee')
-        for w in [self.date,self.next,self.left]:panel.addWidget(w)
+        panel=QVBoxLayout(sky);panel.setContentsMargins(28,17,445 if lang.ar else 20,18);panel.setSpacing(3)
+        self.date=label('',14,'#dfe2f3');panel.addWidget(self.date)
+        self.next=label('',39,'white',600)
+        self.next.setTextFormat(Qt.RichText);panel.addWidget(self.next,1)
+        row=QHBoxLayout();row.setSpacing(17)
+        self.left=label('',15,'#efedf9',500);self.countdown=Countdown(lang.ar)
+        row.addWidget(self.left);row.addWidget(self.countdown);row.addStretch()
+        panel.addLayout(row)
         mid=QHBoxLayout();box.addLayout(mid,1);mid.setSpacing(20)
         def card():
             frame=QFrame();frame.setObjectName('card');l=QVBoxLayout(frame);l.setContentsMargins(19,14,19,14);l.setSpacing(4)
             return frame,l
         prayers,grid=card();mid.addWidget(prayers,5)
         head=QHBoxLayout();head.addWidget(label('Prayer times',21,'black'));head.addStretch()
-        self.now=label('',22,'#eeeefa',600);head.addWidget(self.now);grid.addLayout(head)
+        self.now=label('',21,'#eeeefa',600);self.now.setLayoutDirection(Qt.LeftToRight);self.now.setTextFormat(Qt.RichText);head.addWidget(self.now);grid.addLayout(head)
         self.rows=[];self.bands=[]
         for n in names:
             row=QFrame();row.setObjectName('row');line=QHBoxLayout(row);line.setContentsMargins(12,4,12,4)
@@ -232,22 +238,32 @@ class Window(QWidget):
     def tick(self):
         now=datetime.now(self.zone)
         if now.date()!=self.d:self.load();return
-        self.now.setText(now.strftime('%H:%M:%S'))
+        self.now.setText(now.strftime('%H:%M')+'<span style="font-size:15px;color:#b6bcd6">:'+now.strftime('%S')+'</span>')
         if self.times:
             t=self.times[1]
             self.setPeriod(0 if t[0]<=now<t[2] else 1 if t[2]<=now<t[4] else 2)
         else:self.setPeriod(0 if 6<=now.hour<16 else 1 if 16<=now.hour<20 else 2)
         if not self.times:
-            self.next.setText(tr('Times unavailable'));self.left.setText(tr('Check location or consult a local mosque.'))
+            self.countdown.hide();self.next.setText(tr('Times unavailable'));self.left.setText(tr('Check location or consult a local mosque.'))
             self.midnight.setText(tr('—'));self.third.setText(tr('—'))
             for i,(a,b) in enumerate(self.rows):a.setText(tr(names[i]));b.setText(tr('—'))
             return
         prev,t,tom=self.times
         events=sorted((x.timestamp(),n,x) for group in self.times for n,x in zip(names,group))
         stamp,n,x=next(v for v in events if v[0]>now.timestamp())
-        self.next.setText(tr(n)+'   '+clock(x))
-        self.left.setText((('غدًا   ·   ' if lang.ar else 'Tomorrow   ·   ') if x.date()>self.d else '')+('الصلاة القادمة بعد   ' if lang.ar else 'Next prayer in   ')+str(timedelta(seconds=math.ceil(stamp-now.timestamp()))))
-        self.tray.setToolTip(self.next.text()+' • '+self.left.text())
+        self.countdown.show()
+        at=clock(x)
+        if not lang.ar:
+            digits,suffix=at.split()
+            at=digits+'<span style="font-size:18px"> '+suffix+'</span>'
+        tomorrow=x.date()>self.d
+        lead=('غدًا' if lang.ar else 'Tomorrow') if tomorrow else ''
+        badge='<span style="font-family:Segoe UI;font-size:15px;color:#d6d7ee">&nbsp; · &nbsp;'+lead+'</span>' if tomorrow else ''
+        self.next.setText(tr(n)+'&nbsp;&nbsp;<span style="font-family:Segoe UI;font-size:33px;font-weight:500;color:#f2efff">'+at+'</span>'+badge)
+        self.left.setText('الوقت المتبقي' if lang.ar else 'Starts in')
+        seconds=math.ceil(stamp-now.timestamp())
+        self.countdown.showTime(seconds)
+        self.tray.setToolTip(tr(n)+'  '+clock(x)+'   •   '+lead+' '+str(timedelta(seconds=seconds)))
         for i,(a,b) in enumerate(self.rows):
             active=t[i]==x
             if self.prevActive!=x:

@@ -18,7 +18,7 @@ Choose English or Arabic on first launch. Select the book icon to read all 114 s
 
 ## ✨ Features
 
-- Live next-prayer countdown, Hijri calendar, Qibla bearing and night timings
+- Animated hours, minutes and seconds countdown, Hijri calendar, Qibla bearing and night timings
 - Recorded Adhan with optional custom WAV and a Stop Adhan button on the desktop alert
 - Ten prayer services with automatic fallback, recovery and offline calculations
 - Optional startup launch and GitHub release updates
@@ -82,6 +82,7 @@ It helps others discover the project and motivates future updates.
 ---
 
 Made with ❤️ for the Muslim community.
+
 
 
 
